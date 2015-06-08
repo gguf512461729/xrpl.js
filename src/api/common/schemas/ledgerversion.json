@@ -3,5 +3,5 @@
   "title": "ledgerVersion",
   "description": "A ledger version number",
   "type": "integer",
-  "minimum": 0
+  "minimum": 1
 }
