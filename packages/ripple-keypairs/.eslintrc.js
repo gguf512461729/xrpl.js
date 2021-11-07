@@ -22,54 +22,39 @@ module.exports = {
     mocha: true, // Add Mocha testing global variables
   },
 
-  plugins: [
-    '@typescript-eslint', // Add some TypeScript specific rules, and disable rules covered by the typechecker
-    'import', // Add rules that help validate proper imports
-    'mocha', // Add rules for writing better Mocha tests
-    'prettier', // Allows running prettier as an ESLint rule, and reporting differences as individual linting issues
-  ],
-
-  extends: [
-    // ESLint recommended rules
-    'eslint:recommended',
-
-    // Add TypeScript-specific rules, and disable rules covered by typechecker
-    'plugin:@typescript-eslint/eslint-recommended',
-    'plugin:@typescript-eslint/recommended',
-
-    // Add rules for import/export syntax
-    'plugin:import/errors',
-    'plugin:import/warnings',
-    'plugin:import/typescript',
-
-    // Add rules for Mocha-specific syntax
-    'plugin:mocha/recommended',
-
-    // Add Airbnb + TypeScript support
-    'airbnb-base',
-    'airbnb-typescript/base',
-
-    // Add rules that specifically require type information using our tsconfig
-    'plugin:@typescript-eslint/recommended-requiring-type-checking',
-
-    // Enable Prettier for ESLint --fix, and disable rules that conflict with Prettier
-    'prettier/@typescript-eslint',
-    'plugin:prettier/recommended',
-  ],
+  plugins: [],
+  extends: ['@xrplf/eslint-config/base', 'plugin:mocha/recommended'],
 
   rules: {
-    // Unary operators are subject to Automatic Semicolon Insertion, which can cause bugs. However, we should allow them in for loops
-    'no-plusplus': ['error', { allowForLoopAfterthoughts: true }],
+    // ** TODO **
+    // all of the below are turned off for now during the migration to a
+    // monorepo. They need to actually be addressed!
+    // **
+    '@typescript-eslint/no-unsafe-assignment': 'off',
+    '@typescript-eslint/no-unsafe-member-access': 'off',
+    '@typescript-eslint/no-unsafe-call': 'off',
+    '@typescript-eslint/no-magic-numbers': 'off',
+    '@typescript-eslint/ban-types': 'off',
+    '@typescript-eslint/restrict-plus-operands': 'off',
+    '@typescript-eslint/explicit-function-return-type': 'off',
+    '@typescript-eslint/no-unsafe-return': 'off',
+    '@typescript-eslint/explicit-module-boundary-types': 'off',
+    '@typescript-eslint/explicit-member-accessibility': 'off',
+    '@typescript-eslint/promise-function-async': 'off',
+    '@typescript-eslint/restrict-template-expressions': 'off',
+    '@typescript-eslint/prefer-nullish-coalescing': 'off',
+    '@typescript-eslint/naming-convention': 'off',
+    '@typescript-eslint/no-explicit-any': 'off',
+    'jsdoc/require-jsdoc': 'off',
+    'jsdoc/require-description': 'off',
+    'jsdoc/require-returns': 'off',
+    'jsdoc/require-description-complete-sentence': 'off',
+    'jsdoc/check-tag-names': 'off',
+    'jsdoc/no-types': 'off',
+    'tsdoc/syntax': 'off',
+    'import/order': 'off',
+    'eslint-comments/require-description': 'off',
+    'no-shadow': 'off',
+    'multiline-comment-style': 'off',
   },
-
-  overrides: [
-    {
-      files: 'sha512.ts',
-      rules: {
-        // In general, it's more likely that & or | is a typo of && or ||,
-        // But for this file, we explicitly are using bitwise operators.
-        'no-bitwise': 'off'
-      }
-    }
-  ]
 }
